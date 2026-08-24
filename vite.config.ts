@@ -2,7 +2,6 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import { defineConfig } from 'vite';
-import { app, initSocketIO } from './meet/server';
 
 export default defineConfig(() => {
   const rootDir = __dirname;
@@ -12,17 +11,6 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
-      {
-        name: 'express-meet-api',
-        configureServer(server) {
-          server.middlewares.use(app);
-          server.httpServer?.on('listening', () => {
-            if (server.httpServer) {
-              initSocketIO(server.httpServer as any);
-            }
-          });
-        },
-      },
     ],
     optimizeDeps: {
       force: true,
